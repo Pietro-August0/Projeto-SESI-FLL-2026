@@ -77,6 +77,18 @@ Senhas e SMTP ficam no Supabase/Brevo. Nenhuma chave administrativa deve ir para
 
 As sessões duram até uma hora, limitadas também pela validade do token no Supabase. Ao expirar, a pessoa precisa entrar novamente; não há renovação automática nesta versão. O logout remove o cookie e encerra a sessão no provedor; um token de acesso previamente copiado pode continuar válido até expirar, conforme o funcionamento do Supabase. O servidor não devolve esse token ao JavaScript.
 
+### Métricas de visita
+
+O Vercel Web Analytics é carregado em todas as páginas por `ui/analytics.js`, gerado de `frontend/src/analytics.ts`. Para receber dados:
+
+1. No projeto da Vercel, abra **Analytics** e clique em **Enable**.
+2. Faça um novo deploy de produção. As rotas `/_vercel/insights/*` só passam a existir no deploy seguinte à ativação.
+3. Abra o site publicado sem bloqueador de anúncios e confira, na aba Rede do navegador, a requisição terminada em `/view`. Depois, veja a visita em **Analytics**.
+
+O script não é carregado em `localhost`. Os parâmetros da URL são removidos antes do envio, pois podem conter o identificador de um SAF.
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics/quickstart)
+
 ## 4. Validar antes de divulgar
 
 1. Como visitante, abra o criador, gere uma proposta e use **Salvar no histórico**. O site deve encaminhar para a conta preservando a proposta e o mês da evolução.
