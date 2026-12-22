@@ -12,9 +12,9 @@ export default defineConfig({
     minify: 'esbuild',
     cssCodeSplit: false,
     rollupOptions: {
-      input: 'src/main.tsx',
+      input: { interface: 'src/main.tsx', analytics: 'src/analytics.ts' },
       output: {
-        entryFileNames: 'interface.js',
+        entryFileNames: '[name].js',
         chunkFileNames: '[name]-[hash].js',
         assetFileNames: 'interface[extname]',
       },

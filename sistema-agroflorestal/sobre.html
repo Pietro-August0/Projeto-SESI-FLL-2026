@@ -36,6 +36,7 @@
     <script type="module" src="js/interacoes.js"></script>
     <link rel="stylesheet" href="css/navegacao.css" />
     <link rel="stylesheet" href="css/rodape.css" />
+    <script type="module" src="ui/analytics.js"></script>
   </head>
   <body>
     <!-- Atalho de teclado que aponta ao id do conteúdo principal. -->
@@ -317,6 +318,12 @@
             O Supabase armazena as contas e os SAFs salvos. A Vercel hospeda o site. A consulta
             climática envia o nome do município ao Open-Meteo e usa as coordenadas encontradas
             para buscar o clima. Ela não envia seu e-mail nem os dados do seu histórico.
+          </p>
+          <p>
+            A Vercel também mede as visitas, sem cookies de terceiros: a página aberta, o site de
+            origem, a localização aproximada (país, estado e cidade) e o tipo de aparelho e
+            navegador. Os parâmetros do endereço são removidos antes do envio, e o ybyrá não inclui
+            seu e-mail nem os dados dos seus SAFs.
           </p>
           <a class="botao" href="analise.html">Experimentar →</a>
         </aside>
